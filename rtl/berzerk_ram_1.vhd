@@ -1,0 +1,49 @@
+-- Berzerk for SpecNext
+-- SPDX-License-Identifier: MPL-2.0
+--
+-- Block RAM with one port, which reads and writes. A read takes a clock. It
+-- holds zeros until something writes it.
+--
+-- ISE puts a berzerk_ram with an unused second port into LUTs, whatever its
+-- ram_style says.
+
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity berzerk_ram_1 is
+   generic (
+      ADDR_BITS : positive
+   );
+   port (
+      i_clk    : in  std_logic;
+
+      i_we     : in  std_logic;
+      i_addr   : in  std_logic_vector(ADDR_BITS - 1 downto 0);
+      i_data   : in  std_logic_vector(7 downto 0);
+      o_data   : out std_logic_vector(7 downto 0) := (others => '0')
+   );
+end entity;
+
+architecture rtl of berzerk_ram_1 is
+
+   type mem_t is array (0 to 2 ** ADDR_BITS - 1) of std_logic_vector(7 downto 0);
+
+   signal mem : mem_t := (others => (others => '0'));
+
+   attribute ram_style : string;
+   attribute ram_style of mem : signal is "block";
+
+begin
+
+   process (i_clk)
+   begin
+      if rising_edge(i_clk) then
+         if i_we = '1' then
+            mem(to_integer(unsigned(i_addr))) <= i_data;
+         end if;
+         o_data <= mem(to_integer(unsigned(i_addr)));
+      end if;
+   end process;
+
+end architecture;
