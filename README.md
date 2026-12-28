@@ -175,6 +175,7 @@ That puts in a coin at frame 900, starts a game at frame 960 and writes two fram
 | `games/` | The template for the game file |
 | `sim/` | The simulation |
 | `third_party/Arcade-Pacman_MiSTer/` | Submodule with the T80, the Z80, never edited here |
+| `art/` | The core's picture in the Next's core menu, and the script that draws it (it needs Pillow) |
 | `spun/` | The script that makes the package for SPUN, the Next's package manager, and its README |
 | `tools/` | The script that adds the Z80's notice to `NOTICES.TXT` |
 | `framework/` | Submodule with the shell, never edited here |
